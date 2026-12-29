@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gowtham Murugesan | Senior SDET & AI Quality Engineer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#040914',
+                            900: '#0a1124',
+                            800: '#0f1b38',
+                            700: '#16274e',
+                        },
+                        cyan: {
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040914;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        
+        /* Glassmorphism helper */
+        .glass {
+            background: rgba(15, 27, 56, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.12);
+        }
+
+        /* Accordion smooth transition */
+        .accordion-content {
+            transition: max-height 0.35s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 600px;
+            opacity: 1;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-navy-950 text-slate-200 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+
+    <!-- Ambient Background Glows -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-32 w-[30rem] h-[30rem] bg-blue-600/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-cyan-600/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#hero" class="text-2xl font-extrabold tracking-tight text-white hover:text-cyan-400 transition-colors">
+                    GM<span class="text-cyan-400">.</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                    <a href="#about" class="hover:text-cyan-400 transition-colors">About</a>
+                    <a href="#experience" class="hover:text-cyan-400 transition-colors">Experience</a>
+                    <a href="#skills" class="hover:text-cyan-400 transition-colors">Skills</a>
+                    <a href="#awards" class="hover:text-cyan-400 transition-colors">Awards</a>
+                    <a href="#contact" class="px-4 py-2 rounded-full border border-cyan-500/40 text-cyan-400 hover:bg-cyan-500/10 transition-all">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-navy-800/60 focus:outline-none">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="md:hidden hidden glass border-b border-slate-800/80 px-4 pt-2 pb-4 space-y-2">
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-cyan-400">About</a>
+            <a href="#experience" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-cyan-400">Experience</a>
+            <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-cyan-400">Skills</a>
+            <a href="#awards" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-cyan-400">Awards</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-cyan-400 hover:bg-navy-800">Contact</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10">
+
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-screen flex flex-col justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="max-w-3xl">
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-cyan-500/30 text-cyan-400 text-xs sm:text-sm font-medium mb-6 shadow-lg shadow-cyan-500/5">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                        6+ Years Experience • Available for Senior SDET Roles
+                    </div>
+
+                    <!-- Headline -->
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-tight">
+                        Gowtham Murugesan
+                    </h1>
+
+                    <!-- Sub-headline -->
+                    <h2 class="mt-3 text-xl sm:text-2xl md:text-3xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">
+                        Senior SDET &amp; AI Quality Engineer
+                    </h2>
+
+                    <!-- Summary line -->
+                    <p class="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                        Validating Google's Gemini Enterprise LLMs (Eval &amp; Assist models) &amp; architecting scalable test automation frameworks with Playwright (Python), Cypress, and Selenium (Java/C#).
+                    </p>
+
+                    <!-- Primary CTA Buttons -->
+                    <div class="mt-8 flex flex-wrap gap-4">
+                        <a href="#experience" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/35 hover:scale-[1.02] transition-all">
+                            View Experience
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </a>
+                        <a href="mailto:gowthammurugesan2008@gmail.com" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl glass border border-slate-700 text-slate-200 font-semibold text-sm sm:text-base hover:border-cyan-400/50 hover:text-cyan-300 hover:scale-[1.02] transition-all">
+                            Get In Touch
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Stats Strip -->
+                <div class="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass rounded-2xl p-5 hover:border-cyan-500/30 transition-colors">
+                        <div class="text-2xl sm:text-3xl font-bold text-white">6+ Years</div>
+                        <div class="mt-1 text-sm text-slate-400">Experience in QA &amp; Automation</div>
+                    </div>
+                    <div class="glass rounded-2xl p-5 hover:border-cyan-500/30 transition-colors">
+                        <div class="text-2xl sm:text-3xl font-bold text-cyan-400">0% &rarr; 95%</div>
+                        <div class="mt-1 text-sm text-slate-400">Automated Coverage in 90 Days</div>
+                    </div>
+                    <div class="glass rounded-2xl p-5 hover:border-cyan-500/30 transition-colors">
+                        <div class="text-2xl sm:text-3xl font-bold text-white">3 Domains</div>
+                        <div class="mt-1 text-sm text-slate-400">Banking, FinTech &amp; Enterprise AI</div>
+                    </div>
+                    <div class="glass rounded-2xl p-5 hover:border-cyan-500/30 transition-colors">
+                        <div class="text-2xl sm:text-3xl font-bold text-cyan-400">3x Winner</div>
+                        <div class="mt-1 text-sm text-slate-400">Award Winner (Hexaware &amp; TCS)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/60">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="h-px w-8 bg-cyan-400"></span>
+                    <span class="text-cyan-400 text-sm font-semibold uppercase tracking-widest">About Me</span>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <div class="lg:col-span-7">
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
+                            Bridging Core Test Automation &amp; Enterprise AI Quality
+                        </h2>
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-4">
+                            I am a results-driven Senior SDET &amp; AI Quality Engineer based in Coimbatore, India, with <span class="text-white font-semibold">6+ years</span> of experience in QA automation, scalable framework architecture, and Enterprise LLM evaluation.
+                        </p>
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                            Currently, I spearhead quality validation for <span class="text-cyan-400 font-medium">Google’s Gemini Enterprise LLMs</span> using specialized AI testing tools and structured golden query benchmarks to assess accuracy, groundedness, and hallucination rates. Alongside AI quality engineering, I architect reliable UI and API automation suites across <span class="text-white font-medium">Playwright (Python), Cypress, and Selenium (Java/C#)</span>, seamlessly integrated into Jenkins and Azure DevOps CI/CD pipelines.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-5">
+                        <div class="glass rounded-2xl p-6 space-y-4">
+                            <h3 class="text-white font-semibold text-lg flex items-center gap-2">
+                                <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                                Core Focus Areas
+                            </h3>
+                            <ul class="space-y-3 text-sm text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cyan-400 mt-1">&#10003;</span>
+                                    <span>Enterprise LLM Evaluation (Eval &amp; Assist Models)</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cyan-400 mt-1">&#10003;</span>
+                                    <span>AI-Accelerated Test Authoring &amp; Playwright MCP</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cyan-400 mt-1">&#10003;</span>
+                                    <span>End-to-End Web, Mobile &amp; REST API Frameworks</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cyan-400 mt-1">&#10003;</span>
+                                    <span>Shift-Left CI/CD Pipelines (Jenkins &amp; Azure DevOps)</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Timeline Section -->
+        <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/60">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="h-px w-8 bg-cyan-400"></span>
+                            <span class="text-cyan-400 text-sm font-semibold uppercase tracking-widest">Career Journey</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white">Professional Experience</h2>
+                    </div>
+                    <p class="text-slate-400 text-sm">Click any role to expand or collapse details</p>
+                </div>
+
+                <!-- Interactive Timeline Cards -->
+                <div class="relative border-l-2 border-slate-800 pl-6 sm:pl-8 space-y-6 ml-2 sm:ml-4">
+
+                    <!-- Role 1: Hexaware (KPMG) - Expanded by default -->
+                    <div class="accordion-item active relative glass rounded-2xl p-5 sm:p-6 hover:border-cyan-500/30 transition-all cursor-pointer" onclick="toggleAccordion(this)">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-cyan-400 ring-4 ring-navy-950 shadow-lg shadow-cyan-400/50"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                            <div>
+                                <span class="inline-block text-xs font-semibold text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full mb-2">Jan 2026 – Present</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-white">Software Development Engineer in Test (SDET)</h3>
+                                <p class="text-slate-300 font-medium text-sm sm:text-base mt-0.5">Hexaware Technologies <span class="text-slate-500">•</span> <span class="text-cyan-300">Client: KPMG – Google Gemini Enterprise</span></p>
+                                <p class="text-xs text-slate-400 mt-1">Coimbatore, India</p>
+                            </div>
+                            <button aria-label="Toggle Details" class="accordion-icon self-start p-2 rounded-lg bg-navy-800/80 text-cyan-400 transition-transform duration-300">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="accordion-content">
+                            <ul class="mt-5 pt-4 border-t border-slate-800/80 space-y-2.5 text-sm text-slate-300 leading-relaxed">
+                                <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold">&rsaquo;</span><span><strong class="text-white">LLM Evaluation &amp; Validation:</strong> Spearheaded end-to-end quality evaluation of Google’s Gemini Enterprise LLMs (Eval &amp; Assist models) to measure accuracy, relevance, groundedness, and hallucination rates.</span></li>
+                                <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold">&rsaquo;</span><span><strong class="text-white">Golden Query Execution:</strong> Executed and audited complex golden query benchmarks to validate enterprise search, reasoning, and response consistency.</span></li>
+                                <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold">&rsaquo;</span><span><strong class="text-white">AI-Accelerated Automation:</strong> Leveraged generative AI tools to architect and scale automated test scripts in Playwright (Python).</span></li>
+                                <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold">&rsaquo;</span><span><strong class="text-white">Structured Output &amp; Schema Validation:</strong> Applied Python/Pydantic-style schema checks for LLM JSON outputs, citations, and edge-case responses.</span></li>
+                                <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold">&rsaquo;</span><span><strong class="text-white">Model Regression &amp; Defect Triage:</strong> Tracked model regressions, prompt-sensitivity defects, and latency bottlenecks.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 2: Hexaware (Finova Tech) -->
+                    <div class="accordion-item relative glass rounded-2xl p-5 sm:p-6 hover:border-cyan-500/30 transition-all cursor-pointer" onclick="toggleAccordion(this)">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-slate-600 ring-4 ring-navy-950"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                            <div>
+                                <span class="inline-block text-xs font-semibold text-slate-300 bg-navy-800 border border-slate-700 px-3 py-1 rounded-full mb-2">Jan 2025 – Dec 2025</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-white">Software Development Engineer in Test (SDET)</h3>
+                                <p class="text-slate-300 font-medium text-sm sm:text-base mt-0.5">Hexaware Technologies <span class="text-slate-500">•</span> <span class="text-cyan-300">Finova Tech</span></p>
+                                <p class="text-xs text-slate-400 mt-1">Coimbatore, India</p>
+                            </div>
+                            <button aria-label="Toggle Details" class="accordion-icon self-start p-2 rounded-lg bg-navy-800/80 text-cyan-400 transition-transform duration-300">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="accordion-content">
+                            <ul class="mt-5 pt-4 border-t border-slate-800/80 space-y-2.5 text-sm text-slate-300 leading-relaxed">
+                                <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold">&rsaquo;</span><span><strong class="text-white">Playwright Framework Architecture:</strong> Designed and maintained scalable end-to-end web automation frameworks using Playwright with reusable component libraries.</span></li>
+                                <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold">&rsaquo;</span><span><strong class="text-white">AI-Accelerated Test Engineering:</strong> Used AI coding assistants to accelerate script authoring, locator optimization, and debugging across Playwright and Cypress.</span></li>
+                                <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold">&rsaquo;</span><span><strong class="text-white">Comprehensive Coverage &amp; REST API Validation:</strong> Automated Functional, Regression, Integration, System, and E2E workflows plus REST API contract validation with Postman.</span></li>
+                                <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold">&rsaquo;</span><span><strong class="text-white">CI/CD Integration:</strong> Integrated automated regression suites into Jenkins and Azure DevOps pipelines for shift-left testing.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 3: Hexaware (Castle Trust Bank UK) -->
+                    <div class="accordion-item relative glass rounded-2xl p-5 sm:p-6 hover:border-cyan-500/30 transition-all cursor-pointer" onclick="toggleAccordion(this)">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-slate-600 ring-4 ring-navy-950"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                            <div>
+                                <span class="inline-block text-xs font-semibold text-slate-300 bg-navy-800 border border-slate-700 px-3 py-1 rounded-full mb-2">Jun 2024 – Dec 2024</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-white">Software Development Engineer in Test (SDET)</h3>
+                                <p class="text-slate-300 font-medium text-sm sm:text-base mt-0.5">Hexaware Technologies <span class="text-slate-500">•</span> <span class="text-cyan-300">Castle Trust Bank UK</span></p>
+                                <p class="text-xs text-slate-400 mt-1">Coimbatore, India</p>
+                            </div>
+                            <button aria-label="Toggle Details" class="accordion-icon self-start p-2 rounded-lg bg-navy-800/80 text-cyan-400 transition-transform duration-300">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="accordion-content">
+                            <ul class="mt-5 pt-4 border-t border-slate-800/80 space-y-2.5 text-sm text-slate-300 leading-relaxed">
+                                <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold">&rsaquo;</span><span><strong class="text-white">Framework Architecture (C# / Selenium):</strong> Designed a dedicated C# Selenium automation framework for the Mortgage application.</span></li>
+                                <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold">&rsaquo;</span><span><strong class="text-white">Rapid Ramp-Up:</strong> Scaled automated test coverage from 0% to 95% within 90 days.</span></li>
+                                <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold">&rsaquo;</span><span><strong class="text-white">CI/CD Daily Jobs:</strong> Integrated regression suites into CI/CD pipelines with scheduled daily execution, drastically cutting manual monthly regression effort.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 4: InnoBOT Systems -->
+                    <div class="accordion-item relative glass rounded-2xl p-5 sm:p-6 hover:border-cyan-500/30 transition-all cursor-pointer" onclick="toggleAccordion(this)">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-slate-600 ring-4 ring-navy-950"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                            <div>
+                                <span class="inline-block text-xs font-semibold text-slate-300 bg-navy-800 border border-slate-700 px-3 py-1 rounded-full mb-2">Apr 2024 – May 2024</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-white">Quality Analyst</h3>
+                                <p class="text-slate-300 font-medium text-sm sm:text-base mt-0.5">InnoBOT Systems Pvt Ltd</p>
+                                <p class="text-xs text-slate-400 mt-1">Coimbatore, India</p>
+                            </div>
+                            <button aria-label="Toggle Details" class="accordion-icon self-start p-2 rounded-lg bg-navy-800/80 text-cyan-400 transition-transform duration-300">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="accordion-content">
+                            <ul class="mt-5 pt-4 border-t border-slate-800/80 space-y-2.5 text-sm text-slate-300 leading-relaxed">
+                                <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold">&rsaquo;</span><span>Backend validation using SQL and PostgreSQL; leveraged Java and C# foundations to review test logic and troubleshoot defects.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 5: TCS - Automation Test Engineer -->
+                    <div class="accordion-item relative glass rounded-2xl p-5 sm:p-6 hover:border-cyan-500/30 transition-all cursor-pointer" onclick="toggleAccordion(this)">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-slate-600 ring-4 ring-navy-950"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                            <div>
+                                <span class="inline-block text-xs font-semibold text-slate-300 bg-navy-800 border border-slate-700 px-3 py-1 rounded-full mb-2">Jun 2023 – Apr 2024</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-white">Automation Test Engineer</h3>
+                                <p class="text-slate-300 font-medium text-sm sm:text-base mt-0.5">Tata Consultancy Services (TCS)</p>
+                                <p class="text-xs text-slate-400 mt-1">Whitefield, Bengaluru, India</p>
+                            </div>
+                            <button aria-label="Toggle Details" class="accordion-icon self-start p-2 rounded-lg bg-navy-800/80 text-cyan-400 transition-transform duration-300">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="accordion-content">
+                            <ul class="mt-5 pt-4 border-t border-slate-800/80 space-y-2.5 text-sm text-slate-300 leading-relaxed">
+                                <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold">&rsaquo;</span><span>Developed and maintained Selenium WebDriver (Java) scripts with OOP principles and dynamic locators; established QA metrics, defect reports, and audit checklists.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 6: TCS - Quality Assurance Engineer -->
+                    <div class="accordion-item relative glass rounded-2xl p-5 sm:p-6 hover:border-cyan-500/30 transition-all cursor-pointer" onclick="toggleAccordion(this)">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-slate-600 ring-4 ring-navy-950"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                            <div>
+                                <span class="inline-block text-xs font-semibold text-slate-300 bg-navy-800 border border-slate-700 px-3 py-1 rounded-full mb-2">Nov 2020 – Jun 2023</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-white">Quality Assurance Engineer</h3>
+                                <p class="text-slate-300 font-medium text-sm sm:text-base mt-0.5">Tata Consultancy Services (TCS)</p>
+                                <p class="text-xs text-slate-400 mt-1">Whitefield, Bengaluru, India</p>
+                            </div>
+                            <button aria-label="Toggle Details" class="accordion-icon self-start p-2 rounded-lg bg-navy-800/80 text-cyan-400 transition-transform duration-300">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="accordion-content">
+                            <ul class="mt-5 pt-4 border-t border-slate-800/80 space-y-2.5 text-sm text-slate-300 leading-relaxed">
+                                <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold">&rsaquo;</span><span>Built mobile automation workflows using Appium integrated with BDD Cucumber; executed functional and E2E regression suites following SDLC/STLC best practices.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills & Tech Stack Section -->
+        <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/60">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="h-px w-8 bg-cyan-400"></span>
+                    <span class="text-cyan-400 text-sm font-semibold uppercase tracking-widest">Capabilities</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-12">Skills &amp; Tech Stack</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- AI & LLM Evaluation -->
+                    <div class="glass rounded-2xl p-6 hover:border-cyan-500/30 transition-colors">
+                        <h3 class="text-white font-semibold text-lg mb-4 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                            AI &amp; LLM Evaluation
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Google Gemini Enterprise (Eval &amp; Assist)</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Golden Query Benchmarking</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Hallucination &amp; Groundedness Checks</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Playwright MCP</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">AI-Assisted Test Authoring</span>
+                        </div>
+                    </div>
+
+                    <!-- Test Automation -->
+                    <div class="glass rounded-2xl p-6 hover:border-cyan-500/30 transition-colors">
+                        <h3 class="text-white font-semibold text-lg mb-4 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+                            Test Automation
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-navy-800 text-slate-200 border border-slate-700">Playwright (Python)</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-navy-800 text-slate-200 border border-slate-700">Cypress</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-navy-800 text-slate-200 border border-slate-700">Selenium WebDriver (Java, C#)</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-navy-800 text-slate-200 border border-slate-700">Appium (Android &amp; iOS)</span>
+                        </div>
+                    </div>
+
+                    <!-- Frameworks & BDD -->
+                    <div class="glass rounded-2xl p-6 hover:border-cyan-500/30 transition-colors">
+                        <h3 class="text-white font-semibold text-lg mb-4 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                            Frameworks &amp; BDD
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-navy-800 text-slate-200 border border-slate-700">Playwright Test</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-navy-800 text-slate-200 border border-slate-700">Jest</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-navy-800 text-slate-200 border border-slate-700">Mocha</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-navy-800 text-slate-200 border border-slate-700">BDD Cucumber</span>
+                        </div>
+                    </div>
+
+                    <!-- Programming & API -->
+                    <div class="glass rounded-2xl p-6 hover:border-cyan-500/30 transition-colors">
+                        <h3 class="text-white font-semibold text-lg mb-4 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+                            Programming &amp; API
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-navy-800 text-slate-200 border border-slate-700">Python</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-navy-800 text-slate-200 border border-slate-700">Java</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-navy-800 text-slate-200 border border-slate-700">C#</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-navy-800 text-slate-200 border border-slate-700">REST API Validation</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-navy-800 text-slate-200 border border-slate-700">Postman</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-navy-800 text-slate-200 border border-slate-700">SQL / PostgreSQL</span>
+                        </div>
+                    </div>
+
+                    <!-- CI/CD & Tools -->
+                    <div class="glass rounded-2xl p-6 hover:border-cyan-500/30 transition-colors md:col-span-2 lg:col-span-2">
+                        <h3 class="text-white font-semibold text-lg mb-4 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                            CI/CD &amp; Tools
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-navy-800 text-slate-200 border border-slate-700">Jenkins</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-navy-800 text-slate-200 border border-slate-700">Azure DevOps</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-navy-800 text-slate-200 border border-slate-700">Git</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-navy-800 text-slate-200 border border-slate-700">Jira</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-navy-800 text-slate-200 border border-slate-700">Confluence</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-navy-800 text-slate-200 border border-slate-700">Agile / Scrum</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education, Awards & Certifications Section -->
+        <section id="awards" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/60">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="h-px w-8 bg-cyan-400"></span>
+                    <span class="text-cyan-400 text-sm font-semibold uppercase tracking-widest">Credentials</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-12">Education, Awards &amp; Certifications</h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Education -->
+                    <div class="glass rounded-2xl p-6 hover:border-cyan-500/30 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-white font-bold text-lg mb-3">Education</h3>
+                        <div>
+                            <p class="text-cyan-400 text-xs font-semibold mb-1">2016 – 2020</p>
+                            <p class="text-white font-semibold">Bachelor of Engineering (B.E.)</p>
+                            <p class="text-slate-300 text-sm mt-1">Bannari Amman Institute of Technology</p>
+                            <p class="text-slate-400 text-xs mt-1">Sathyamangalam, Erode, India</p>
+                        </div>
+                    </div>
+
+                    <!-- Awards -->
+                    <div class="glass rounded-2xl p-6 hover:border-cyan-500/30 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-white font-bold text-lg mb-3">Honors &amp; Awards</h3>
+                        <ul class="space-y-3 text-sm">
+                            <li>
+                                <p class="text-white font-medium">STARS Award</p>
+                                <p class="text-slate-400 text-xs">Hexaware Technologies • Mar 2025</p>
+                            </li>
+                            <li>
+                                <p class="text-white font-medium">On the Spot Award</p>
+                                <p class="text-slate-400 text-xs">Tata Consultancy Services (TCS) • Aug 2022</p>
+                            </li>
+                            <li>
+                                <p class="text-white font-medium">Learning Achievement Award</p>
+                                <p class="text-slate-400 text-xs">Tata Consultancy Services (TCS) • Apr 2022</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Certifications & Courses -->
+                    <div class="glass rounded-2xl p-6 hover:border-cyan-500/30 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-white font-bold text-lg mb-3">Certifications &amp; Courses</h3>
+                        <ul class="space-y-3 text-sm">
+                            <li>
+                                <p class="text-white font-medium">Playwright with Python: Zero to Expert</p>
+                                <p class="text-cyan-400 text-xs">Udemy • Completed</p>
+                            </li>
+                            <li>
+                                <p class="text-white font-medium">Selenium WebDriver with Java &amp; Frameworks</p>
+                                <p class="text-cyan-400 text-xs">Rahul Shetty, Udemy • Completed</p>
+                            </li>
+                            <li>
+                                <p class="text-white font-medium">REST API Testing with Rest Assured Java</p>
+                                <p class="text-slate-400 text-xs">Rahul Shetty, Udemy • In Progress</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Contact Footer -->
+    <footer id="contact" class="relative z-10 border-t border-slate-800/80 bg-navy-900/60 py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="h-px w-8 bg-cyan-400"></span>
+                        <span class="text-cyan-400 text-sm font-semibold uppercase tracking-widest">Contact</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Let's Connect</h2>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-md leading-relaxed">
+                        Open to Senior SDET, Automation Architect, and AI Quality Engineering opportunities. Feel free to reach out!
+                    </p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 space-y-4">
+                    <a href="mailto:gowthammurugesan2008@gmail.com" class="flex items-center gap-3 text-slate-200 hover:text-cyan-400 transition-colors">
+                        <span class="p-2.5 rounded-lg bg-navy-800 text-cyan-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </span>
+                        <span class="text-sm sm:text-base font-medium break-all">gowthammurugesan2008@gmail.com</span>
+                    </a>
+
+                    <a href="tel:+919994123751" class="flex items-center gap-3 text-slate-200 hover:text-cyan-400 transition-colors">
+                        <span class="p-2.5 rounded-lg bg-navy-800 text-cyan-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                        </span>
+                        <span class="text-sm sm:text-base font-medium">+91 9994123751</span>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/gowthammurugesan2008" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-slate-200 hover:text-cyan-400 transition-colors">
+                        <span class="p-2.5 rounded-lg bg-navy-800 text-cyan-400">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                            </svg>
+                        </span>
+                        <span class="text-sm sm:text-base font-medium">LinkedIn</span>
+                    </a>
+
+                    <div class="flex items-center gap-3 text-slate-300">
+                        <span class="p-2.5 rounded-lg bg-navy-800 text-cyan-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </span>
+                        <span class="text-sm sm:text-base">Coimbatore, Tamil Nadu, India</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-6 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 Gowtham Murugesan. All rights reserved.</p>
+                <p>Built for Senior SDET &amp; AI Quality Engineering</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Toggle Accordion for Experience Cards
+        function toggleAccordion(card) {
+            card.classList.toggle('active');
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuIconOpen.classList.toggle('hidden');
+            menuIconClose.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIconOpen.classList.remove('hidden');
+                menuIconClose.classList.add('hidden');
+            });
+        });
+
+        // Navbar background blur on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('glass', 'border-slate-800/80');
+                navbar.classList.remove('border-transparent');
+            } else {
+                navbar.classList.remove('glass', 'border-slate-800/80');
+                navbar.classList.add('border-transparent');
+            }
+        });
+    </script>
+</body>
+</html>
